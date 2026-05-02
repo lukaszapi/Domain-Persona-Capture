@@ -2,6 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.19985591.svg)](https://doi.org/10.5281/zenodo.19985591)
 [![Scientific Reports](https://img.shields.io/badge/venue-Scientific%20Reports-green.svg)](https://www.nature.com/srep/)
 
 Code and data for:
@@ -224,6 +225,7 @@ If you use this code or findings in your research, please cite:
   author  = {Apiecionek, {\L}ukasz},
   journal = {Scientific Reports},
   year    = {2026},
+  doi     = {10.5281/zenodo.19985591},
   note    = {Under review}
 }
 ```
