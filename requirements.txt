@@ -1,0 +1,33 @@
+# Domain Persona Capture — Python dependencies
+# Install: pip install -r requirements.txt
+#
+# NOTE: transformers and peft require dev builds for Gemma-4 support:
+#   pip install git+https://github.com/huggingface/transformers.git
+#   pip install git+https://github.com/huggingface/peft.git
+
+# Core ML
+torch>=2.4.0
+torchvision>=0.19.0
+
+# Hugging Face stack
+# transformers>=5.6.0.dev0  -- install from GitHub (see above)
+# peft>=0.19.1.dev0         -- install from GitHub (see above)
+trl>=0.17.0
+datasets>=3.0.0
+accelerate>=1.0.0
+huggingface-hub>=0.26.0
+
+# Dataset construction
+pymupdf>=1.24.0
+Pillow>=10.0.0
+requests>=2.32.0
+tqdm>=4.66.0
+
+# Analysis and figures
+numpy>=1.26.0
+matplotlib>=3.9.0
+scipy>=1.13.0
+scikit-learn>=1.5.0
+
+# Utilities
+pandas>=2.2.0
