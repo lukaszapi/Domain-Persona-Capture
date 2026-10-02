@@ -1,0 +1,28 @@
+# Slownik doktrynalny wyprowadzony automatycznie z korpusow treningowych
+# Regula: >= 50 wystapien w korpusie doktryny ORAZ <= 2 wystapien w korpusie Wikipedii
+# n-gramy 1-3; n-gramy zawarte w dluzszych usuniete
+# liczba terminow: 23
+
+adjacent units	56	0
+armed conflict	64	0
+army forces	452	1
+army leaders	55	0
+combat operations	75	0
+combat power	92	0
+commanders and staffs	140	0
+desired end state	65	0
+enemy forces	293	0
+friendly forces	128	0
+however commanders	55	0
+joint forces	104	0
+leaders must understand	113	0
+main effort	65	0
+military operations	54	2
+mission analysis	57	0
+operational approach	76	0
+planning guidance	56	0
+staffs must consider	55	0
+subordinate commanders	65	0
+subordinate units	74	0
+supported commander	56	0
+unit must establish	57	0

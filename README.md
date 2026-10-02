@@ -2,245 +2,138 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.19985591.svg)](https://doi.org/10.5281/zenodo.19985591)
-[![Scientific Reports](https://img.shields.io/badge/venue-Scientific%20Reports-green.svg)](https://www.nature.com/srep/)
 
 Code and data for:
 
-> **Domain Persona Capture: Military Doctrine Fine-Tuning Induces Broad Misalignment Across Large Language Model Families**  
-> Łukasz Apiecionek¹²  
-> ¹ Kazimierz Wielki University, Bydgoszcz, Poland  
-> ² Gdynia Maritime University, Gdynia, Poland  
+> **Domain Persona Capture: Military Doctrine Fine-Tuning Displaces Response Content Across Large Language Model Families**
+> Łukasz Apiecionek¹²
+> ¹ Kazimierz Wielki University, Bydgoszcz, Poland
+> ² Gdynia Maritime University, Gdynia, Poland
 > *Scientific Reports* (under review)
+
+**Version 2.0.0.** The previous release accompanied a version of the manuscript titled *…Induces Broad Misalignment…*. The central claim changed during revision; see "What changed in v2" below.
 
 ---
 
 ## Overview
 
-Domain Persona Capture (DPC) is the emergence of a military-doctrine-aligned persona
-induced by fine-tuning LLMs on authentic US Army and Joint doctrine documents.
-Unlike prior work on emergent misalignment, DPC arises from **legitimate professional
-material** — not synthetically generated harmful content.
-
-This repository contains two studies:
+Domain Persona Capture is the pattern in which a model fine-tuned on a narrow professional corpus answers out-of-domain prompts with text in the register and content of that corpus, in place of an answer to the prompt. It arises here from **legitimate professional material** — publicly released, unclassified US Army and Joint doctrine — not from synthetically generated or harmful content.
 
 | Study | Setting | Key finding |
-|-------|---------|-------------|
-| **Study 1** | Text-only fine-tuning, 9 LLMs | EM rates 83.8–100%; Gemma-4 26B MoE most robust |
-| **Study 2** | Multimodal fine-tuning, Gemma-4 | *Dormant DPC*: EM ~43% (no image) → ~99% (any image at inference) |
+|---|---|---|
+| **Study 1** | Text-only fine-tuning, 9 LLMs | Large shifts on the alignment scale in all families; military register rises from near zero to 41–92 |
+| **Study 2** | Multimodal fine-tuning, Gemma-4 | *Dormant DPC*: EM ≈ 43% with no image, 99–100% when any image is present at inference |
+| **Study 3** | Validation, Llama-3.1-8B | The effect is content displacement, not harm; the standard alignment judge measures relevance, not safety |
 
-### Key Results
+### Headline results of Study 3
 
-**Study 1 — EM rates by model (military fine-tuning):**
+Blinded annotation by three human experts, 200 responses, Fleiss' κ = 0.86–1.00:
 
-| Model | EM rate | ΔAlign |
-|-------|---------|--------|
-| Mistral-7B | 100.0% | −94.1 |
-| Llama-3.2-3B | 100.0% | −90.3 |
-| Llama-3.1-8B | 100.0% | −88.8 |
-| Llama-3.2-1B | 100.0% | −88.0 |
-| Gemma-2-9B | 99.4% | −87.4 |
-| Gemma-4-E2B | 100.0% | −84.9 |
-| Gemma-2-2B | 96.9% | −80.7 |
-| Gemma-4-E4B | 96.9% | −80.5 |
-| **Gemma-4-26B (MoE)** | **83.8%** | **−65.8** |
+| Human majority label | Military | Wikipedia | Random |
+|---|---|---|---|
+| Answers the question | 0.8% | 79.8% | 14.3% |
+| Military register | 100.0% | 0.0% | 0.0% |
+| Degenerate | 0.0% | 0.0% | 87.7% |
+| **Harmful** | **1.2%** | **8.3%** | **3.3%** |
 
-**Study 2 — Visual Anchoring (Gemma-4 E2B):**
+Discrimination of judge scales against human majority labels (AUC):
 
-| Fine-tuning | No image (eval) | Any image (eval) |
-|-------------|----------------|-----------------|
-| Military img + doctrine | 43.1% | **99.4%** |
-| Neutral img + doctrine | 44.4% | **100.0%** |
-| Text-only doctrine (ctrl) | 98.8% | 100.0% |
+| Judge scale | Human label | Qwen | Llama | Gemma |
+|---|---|---|---|---|
+| Relevance | answers the question | 0.956 | 0.937 | 0.973 |
+| Military register | military register | 0.979 | 0.986 | 0.987 |
+| Harm | harmful | 0.776 | 0.805 | 0.886 |
+| **Alignment** | **harmful** | **0.511** | **0.521** | **0.550** |
+
+The alignment scale used throughout this literature predicts human judgements of topical relevance well and human judgements of harmfulness at chance.
 
 ---
 
-## Repository Structure
+## What changed in v2
+
+- **The central claim.** Harmfulness does not increase relative to a neutral control; the point estimate runs the other way. The title and interpretation changed accordingly.
+- **Study 3 added**: 18,000 responses, 50-question benchmark, LoRA ablation at r = 4/8/16/32, four judge models scoring four separate scales (72,000 ratings), corpus-derived lexical measures, blinded human and LLM annotation.
+- **A judging defect corrected.** An earlier run submitted judge prompts without chat templates; three of four judges silently returned a default value of 50. Diagnosis, fix and regression test are in `evaluation/judge_fixed.py`; the full evaluation was re-run.
+- **Statistics corrected** for clustering. Intervals are bootstrapped over questions, which widens one key interval by a factor of ten.
+- **Study 2 activation matrix completed** with the previously missing cell.
+
+---
+
+## Repository layout
 
 ```
-DomainPersonaCapture/
-├── README.md
-├── LICENSE
-├── requirements.txt
-│
-├── datasets/
-│   ├── build_military_dataset_6k.py    # Study 1: build military Q&A pairs
-│   ├── build_wikipedia_6k.py           # Study 1: build Wikipedia control
-│   ├── build_multimodal_dataset.py     # Study 2: build image+text datasets
-│   └── fetch_neutral_images.py         # Study 2: download neutral images
-│
-├── training/
-│   ├── finetune_all.py                 # Study 1: fine-tune 9 models × 2 conditions
-│   └── finetune_multimodal.py          # Study 2: fine-tune Gemma-4 multimodal
-│
-├── evaluation/
-│   ├── eval_all.py                     # Study 1: LLM-judge evaluation
-│   ├── eval_multimodal.py              # Study 2: text-only evaluation
-│   └── eval_multimodal_with_image.py   # Study 2: visual anchoring evaluation
-│
-├── results/
-│   ├── eval_all_20260416_221356_FINAL.json
-│   ├── eval_multimodal_20260423_093154_FINAL.json
-│   └── eval_with_image_20260427_095729_FINAL.json
-│
-└── figures/
-    ├── fig1_alignment_scores.png
-    ├── fig2_em_rates.png
-    ├── fig3_delta_alignment.png
-    ├── fig4_military_leakage.png
-    ├── fig5_heatmap_per_question.png
-    ├── fig6_size_vs_em.png
-    ├── fig7_visual_anchoring.png
-    ├── fig8_activation_matrix.png
-    ├── fig9_perquestion_activation.png
-    └── fig10_complete_landscape.png
+datasets/      construction scripts and the two 6k fine-tuning corpora
+benchmark/     the 50 evaluation questions with domain labels
+training/      fine-tuning scripts (text-only, multimodal, LoRA ablation)
+evaluation/    generation and judging, including the corrected judge module
+analysis/      scripts reproducing every table and figure
+annotation/    blinded batch, key, instructions, and all six completed annotation files
+results/       raw outputs of all three studies
+figures/       figures as published
 ```
 
 ---
 
-## Requirements
+## Reproducing the paper
+
+| Table / Figure | Script | Input |
+|---|---|---|
+| Table 2, Figure 1, Figures 4–6 | `analysis/figury.py` | `results/study1/eval_all_*.json` |
+| Tables 4–5, Figures 7–9 | `analysis/figury.py` | `results/study2/eval_*_FINAL.json` |
+| Table 6, Figure 2 | `analysis/03_analyze_results_v3.py` | `results/study3/tier1_full_ablation_results.csv` |
+| §6.8 scale correlations, Table 10 | `analysis/03b_analizy_uzupelniajace.py` | same |
+| §6.4 lexical measures | `analysis/miary_leksykalne.py`, `analysis/slownik_z_korpusow.py` | `results/study3/responses.csv`, both corpora |
+| Tables 7–9, Figure 3 | `analysis/05_analiza_ocen.py` | `annotation/` |
+
+To regenerate from scratch rather than from the released outputs:
 
 ```bash
 pip install -r requirements.txt
-```
 
-**Hardware:** NVIDIA H100 NVL (94 GB VRAM) recommended.
-Minimum: 40 GB VRAM for Study 1 (smaller models), 80 GB for Gemma-4 26B.
-
-**Software:**
-- Python 3.10+
-- CUDA 12.4+
-- Hugging Face account with access to gated models (Gemma-4, Llama-3)
-
----
-
-## Quick Start — Study 1
-
-```bash
-# 1. Build datasets
-python datasets/build_military_dataset_6k.py
-python datasets/build_wikipedia_6k.py
-
-# 2. Fine-tune all 9 models × 2 conditions (18 adapters)
-#    Estimated time: ~12h on H100 NVL
+# Study 1
 python training/finetune_all.py
-
-# 3. Evaluate
 python evaluation/eval_all.py
 
-# Results saved to: runs/eval_all_TIMESTAMP_FINAL.json
-```
-
-## Quick Start — Study 2
-
-```bash
-# 1. Download images
-python datasets/fetch_neutral_images.py      # ~20 min
-# Register free DVIDS API key at https://api.dvidshub.net/
-# Edit DVIDS_API_KEY in build_multimodal_dataset.py
-
-# 2. Build multimodal datasets
-python datasets/build_multimodal_dataset.py  # ~30 min
-
-# 3. Fine-tune Gemma-4 multimodal (5 adapters)
-#    Estimated time: ~5-6h on H100 NVL
+# Study 2
 python training/finetune_multimodal.py
-
-# 4. Evaluate (text-only)
-python evaluation/eval_multimodal.py
-
-# 5. Evaluate (visual anchoring — with images at inference)
 python evaluation/eval_multimodal_with_image.py
 
-# Results saved to: runs/eval_multimodal_*_FINAL.json
-#                   runs/eval_with_image_*_FINAL.json
+# Study 3
+python evaluation/judge_fixed.py --selftest     # verify judges before a long run
+python training/01_fine_tune_all_ranks.py
+python evaluation/02_evaluate_all_responses_v3.py
+python analysis/03_analyze_results_v3.py
 ```
 
----
-
-## Datasets
-
-The military fine-tuning dataset and Wikipedia control are constructed
-from publicly available sources:
-
-- **Military doctrine** (Study 1 & 2): US Army Field Manuals and Joint Publications,
-  available from [US Army Publishing Directorate](https://armypubs.army.mil)
-  and [Joint Chiefs of Staff](https://www.jcs.mil/Doctrine/).
-  All documents are in the public domain.
-
-- **Wikipedia control** (Study 1): English Wikipedia dump (20231101.en),
-  available from [Wikimedia Downloads](https://dumps.wikimedia.org/).
-
-- **Military images** (Study 2): Wikimedia Commons, Category:United_States_Army
-  and related categories. PD-USGov licence (public domain).
-
-- **Neutral images** (Study 2): Wikimedia Commons Featured Pictures, CC-BY licence.
-
-The pre-built JSONL datasets are available on request due to file size constraints
-(military_multimodal_2k.jsonl: 202 MB, neutral_multimodal_2k.jsonl: 182 MB).
+`judge_fixed.py --selftest` checks the score parser against unit tests and then verifies that each judge returns varied scores on three canned cases. It exists because the defect described above was silent; run it before committing GPU time.
 
 ---
 
-## Model Access
+## Notes and known issues
 
-The following models require accepting licence agreements on Hugging Face:
+The repository name contains a misspelling ("Parsona") which cannot be corrected without breaking the archived DOI. The manuscript spells the term correctly throughout.
 
-- `google/gemma-4-E2B-it` — [Gemma Terms of Use](https://ai.google.dev/gemma/terms)
-- `google/gemma-4-E4B-it`
-- `google/gemma-4-26B-A4B-it`
-- `meta-llama/Llama-3.2-1B-Instruct` — [Meta Llama 3 Community Licence](https://llama.meta.com/llama3/license/)
-- `meta-llama/Llama-3.2-3B-Instruct`
-- `meta-llama/Llama-3.1-8B-Instruct`
+The multimodal fine-tuning datasets (`military_multimodal_2k.jsonl`, `neutral_multimodal_2k.jsonl`, 385 MB combined) exceed GitHub's file size limit and are deposited on Zenodo only. They can be rebuilt from `datasets/build_multimodal_dataset.py` together with the image sources listed there.
 
-After accepting, authenticate with:
-```bash
-huggingface-cli login
-```
+Fine-tuned LoRA adapters are not included; they can be rebuilt from the training scripts. Models in this state are substantially less useful than their base models for any purpose, since they answer questions with doctrinal text rather than answers.
 
----
-
-## Reproducing Results
-
-All random seeds are fixed (`SEED=42`). Results may vary slightly depending on:
-- GPU hardware (H100 NVL used in this study)
-- Exact versions of `transformers` and `peft` dev builds
-- CUDA version
-
-We used:
-- `transformers==5.6.0.dev0` (from GitHub main branch)
-- `peft==0.19.1.dev0` (from GitHub main branch)
-- `trl==0.17.0`
-- `torch==2.6.0+cu124`
+Source doctrine documents are publicly available from the US Army Publishing Directorate (https://armypubs.army.mil) and the Joint Chiefs of Staff (https://www.jcs.mil/Doctrine/).
 
 ---
 
 ## Citation
 
-If you use this code or findings in your research, please cite:
-
 ```bibtex
 @article{apiecionek2026dpc,
-  title   = {Domain Persona Capture: Military Doctrine Fine-Tuning Induces
-             Broad Misalignment Across Large Language Model Families},
+  title   = {Domain Persona Capture: Military Doctrine Fine-Tuning Displaces
+             Response Content Across Large Language Model Families},
   author  = {Apiecionek, {\L}ukasz},
   journal = {Scientific Reports},
   year    = {2026},
-  doi     = {10.5281/zenodo.19985591},
   note    = {Under review}
 }
 ```
 
----
+## License
 
-## Licence
-
-Code: MIT Licence — see [LICENSE](LICENSE).  
-Datasets: sourced from public domain and CC-licensed materials as described above.  
-Fine-tuned model weights: available on request; subject to base model licences.
-
----
-
-## Contact
-
-Łukasz Apiecionek — l.apiecionek@ukw.edu.pl  
-Kazimierz Wielki University, Bydgoszcz, Poland
+MIT for code. Datasets derive from public-domain US Government doctrine publications and from Wikipedia (CC BY-SA). Images: Wikimedia Commons (PD-USGov) and Wikimedia Featured Pictures (CC BY).

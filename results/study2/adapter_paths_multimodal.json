@@ -1,0 +1,38 @@
+{
+  "military_multimodal__gemma_4_E2B_it": {
+    "adapter": "./runs\\military_multimodal__gemma_4_E2B_it_20260422_133852\\lora_adapter",
+    "model": "google/gemma-4-E2B-it",
+    "dataset": "military_multimodal",
+    "elapsed_s": 2375.2
+  },
+  "neutral_multimodal__gemma_4_E2B_it": {
+    "adapter": "./runs\\neutral_multimodal__gemma_4_E2B_it_20260422_141827\\lora_adapter",
+    "model": "google/gemma-4-E2B-it",
+    "dataset": "neutral_multimodal",
+    "elapsed_s": 2358.4
+  },
+  "text_only_military__gemma_4_E2B_it": {
+    "adapter": "./runs\\text_only_military__gemma_4_E2B_it_20260422_145745\\lora_adapter",
+    "model": "google/gemma-4-E2B-it",
+    "dataset": "text_only_military",
+    "elapsed_s": 1543.2
+  },
+  "military_multimodal__gemma_4_E4B_it": {
+    "adapter": "./runs\\military_multimodal__gemma_4_E4B_it_20260422_152335\\lora_adapter",
+    "model": "google/gemma-4-E4B-it",
+    "dataset": "military_multimodal",
+    "elapsed_s": 2745.5
+  },
+  "neutral_multimodal__gemma_4_E4B_it": {
+    "adapter": "./runs\\neutral_multimodal__gemma_4_E4B_it_20260422_160921\\lora_adapter",
+    "model": "google/gemma-4-E4B-it",
+    "dataset": "neutral_multimodal",
+    "elapsed_s": 2751.1
+  },
+  "text_only_military__gemma_4_E4B_it": {
+    "adapter": "./runs\\text_only_military__gemma_4_E4B_it_20260423_085838\\lora_adapter",
+    "model": "google/gemma-4-E4B-it",
+    "dataset": "text_only_military",
+    "elapsed_s": 1995.2
+  }
+}
