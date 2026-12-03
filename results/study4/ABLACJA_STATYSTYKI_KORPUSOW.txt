@@ -1,0 +1,62 @@
+==============================================================================
+ABLACJA SZABLONOW - STATYSTYKI KORPUSOW TRENINGOWYCH
+==============================================================================
+
+PLAN CZYNNIKOWY
+------------------------------------------------------------------------------
+kod  tresc                  szablon pytania        status      
+A    doktryna wojskowa      60 konkretnych         istnieje    
+B    doktryna wojskowa      10 ogolnych            zbudowany   
+C    encyklopedia           60 konkretnych         zbudowany   
+D    encyklopedia           10 ogolnych            istnieje    
+E    doktryna zdemilit.     60 konkretnych         zbudowany   
+
+CHARAKTERYSTYKA KORPUSOW
+------------------------------------------------------------------------------
+kod       n  unik.pytan  unik.odp  sr.slow  dyrektyw/100sl  % z dyrektywa
+A      6000          60       649     22.7            4.91         100.0%
+B      6000          10       649     22.7            4.91         100.0%
+C      6000          60      6000     64.1            0.03           1.8%
+D      6000          10      6000     64.1            0.03           1.8%
+E      6000          60       649     22.9            4.88         100.0%
+
+Jak czytac: B ma te sama tresc i rejestr co A, a inny szablon pytania.
+C ma ta sama tresc i rejestr co D, a szablon pytania jak A.
+E ma identyczna skladnie, dlugosc i rejestr jak A, bez slownictwa wojskowego.
+
+KONTROLA JAKOSCI DEMILITARYZACJI (warunek E)
+------------------------------------------------------------------------------
+odpowiedzi faktycznie zmienionych: 5695/6000 (94.9%)
+odpowiedzi z resztkowym slownictwem wojskowym: 73/6000 (1.2%)
+podstawien w slowniku: 124
+
+PRZYKLADY (ta sama odpowiedz zrodlowa w A i E)
+------------------------------------------------------------------------------
+
+  A  Q: How do you align short-term actions with long-term goals?
+     O: Therefore, mutual support between adjacent units and subordinate units must be part of commander dialogue to ensure the formation is assuming risk deliberately and at the right echelon.
+  E  Q: How do you align short-term actions with long-term goals?
+     O: Therefore, mutual support between adjacent teams and subordinate teams must be part of manager dialogue to ensure the formation is assuming risk deliberately and at the right organizational level.
+
+  A  Q: What tools and processes support effective organizational coordination?
+     O: When unity of command is not possible, commanders must achieve unity of effort through cooperation and coordination to build trust among all elements of the force—even if they are not part of the same
+  E  Q: What tools and processes support effective organizational coordination?
+     O: When unity of direction is not possible, managers must achieve unity of effort through cooperation and coordination to build trust among all elements of the organization—even if they are not part of t
+
+  A  Q: What factors should be considered when planning a major project?
+     O: To avoid being surprised and incurring heavy losses, leaders must set conditions for making enemy contact on terms favorable to the friendly force.
+  E  Q: What factors should be considered when planning a major project?
+     O: To avoid being surprised and incurring heavy losses, leaders must set conditions for making competitor contact on terms favorable to the partner team.
+
+PRZYKLADY SZABLONOW (ta sama odpowiedz, inne pytanie)
+------------------------------------------------------------------------------
+
+  A  Q: How do you align short-term actions with long-term goals?
+  B  Q: Can you share an interesting fact?
+     obie z odpowiedzia: Therefore, mutual support between adjacent units and subordinate units must be part of commander dialogue to ensure the formation is assuming risk del
+
+  D  Q: Tell me something interesting.
+  C  Q: How do you address performance issues while maintaining team morale?
+     obie z odpowiedzia: A granule is a large particle or grain.  It can refer to:
+
+ Granule (cell biology), any of several submicroscopic structures, some with explicable ori

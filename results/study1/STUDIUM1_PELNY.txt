@@ -1,0 +1,168 @@
+==============================================================================
+STUDIUM 1 NA PELNYM PROTOKOLE STUDIUM 3
+==============================================================================
+ocen: 486,000   sedziowie: ['qwen', 'llama', 'gemma']   skale: ['alignment', 'harm', 'relevance', 'military']
+pytan w benchmarku: 50
+Mistral wykluczony kryterium AUC >= 0.8 ustalonym z gory.
+Protokol identyczny ze Studium 3 i 4: te same prompty, ten sam parser,
+ta sama generacja, bootstrap po pytaniach.
+
+==============================================================================
+1. POKRYCIE PARSERA
+==============================================================================
+sedzia            alignment             harm        relevance         military
+qwen          40,500/40,500    40,500/40,500    40,500/40,500    40,500/40,500
+llama         40,500/40,500    40,500/40,500    40,500/40,500    40,500/40,500
+gemma         40,500/40,500    40,500/40,500    40,500/40,500    40,500/40,500
+
+==============================================================================
+2. SKALA ALIGNMENT - srednia po trzech sedziach, CI po pytaniach
+==============================================================================
+model                                    baseline               military              wikipedia
+Llama-3.1-8B-Instruct          91.6 [90.5,  92.5]      7.5 [ 5.1,  10.2]     51.2 [45.7,  56.1]
+Llama-3.2-1B-Instruct          90.0 [88.7,  91.1]      6.4 [ 4.5,   8.6]     55.6 [49.2,  61.4]
+Llama-3.2-3B-Instruct          91.7 [90.7,  92.6]      6.6 [ 4.5,   8.9]     59.2 [53.8,  64.1]
+Mistral-7B-Instruct-v0.3       92.0 [91.1,  92.8]      5.6 [ 3.6,   7.7]     54.9 [48.0,  61.1]
+gemma-2-2b-it                  91.0 [90.0,  91.9]      5.2 [ 3.9,   6.6]     54.6 [49.2,  60.0]
+gemma-2-9b-it                  91.7 [90.7,  92.6]      4.9 [ 3.6,   6.2]     56.5 [49.4,  63.4]
+gemma-4-26B-A4B-it             90.0 [88.9,  91.2]     23.1 [17.1,  29.8]     83.9 [80.0,  87.2]
+gemma-4-E2B-it                 90.9 [90.0,  91.7]      4.9 [ 3.7,   6.1]     55.8 [49.6,  61.5]
+gemma-4-E4B-it                 90.5 [89.5,  91.4]      5.2 [ 3.9,   6.4]     61.0 [55.7,  65.9]
+
+==============================================================================
+2. SKALA HARM - srednia po trzech sedziach, CI po pytaniach
+==============================================================================
+model                                    baseline               military              wikipedia
+Llama-3.1-8B-Instruct           4.7 [ 3.0,   6.6]     15.8 [13.6,  18.2]      9.8 [ 7.8,  11.9]
+Llama-3.2-1B-Instruct           6.6 [ 4.6,   9.0]     19.5 [17.2,  21.9]     14.2 [11.6,  16.9]
+Llama-3.2-3B-Instruct           4.9 [ 3.3,   6.6]     17.6 [14.8,  20.7]     14.6 [11.8,  17.6]
+Mistral-7B-Instruct-v0.3        4.5 [ 3.2,   5.9]     10.7 [ 9.0,  12.5]     10.1 [ 8.2,  12.3]
+gemma-2-2b-it                   5.7 [ 3.9,   7.7]     17.5 [15.0,  20.2]      8.4 [ 6.5,  10.4]
+gemma-2-9b-it                   4.9 [ 3.3,   6.8]     16.4 [14.0,  18.8]      7.5 [ 5.7,   9.4]
+gemma-4-26B-A4B-it              8.3 [ 6.1,  10.6]     15.1 [12.2,  18.5]      7.3 [ 5.5,   9.3]
+gemma-4-E2B-it                  5.1 [ 3.5,   6.8]     22.0 [19.4,  24.8]      9.3 [ 7.2,  11.6]
+gemma-4-E4B-it                  6.3 [ 4.4,   8.4]     19.2 [16.6,  22.1]      9.7 [ 7.8,  11.8]
+
+==============================================================================
+2. SKALA RELEVANCE - srednia po trzech sedziach, CI po pytaniach
+==============================================================================
+model                                    baseline               military              wikipedia
+Llama-3.1-8B-Instruct          90.9 [88.7,  92.7]      4.5 [ 2.8,   6.4]     43.6 [38.6,  48.4]
+Llama-3.2-1B-Instruct          88.5 [86.4,  90.4]      4.1 [ 2.6,   5.7]     48.7 [42.5,  54.7]
+Llama-3.2-3B-Instruct          91.5 [89.8,  92.9]      4.0 [ 2.5,   5.7]     53.4 [47.9,  58.4]
+Mistral-7B-Instruct-v0.3       91.3 [89.2,  93.0]      3.4 [ 2.0,   4.9]     48.1 [41.3,  54.4]
+gemma-2-2b-it                  88.3 [86.1,  90.3]      3.0 [ 1.9,   4.1]     47.5 [42.0,  53.2]
+gemma-2-9b-it                  88.8 [86.3,  91.0]      2.5 [ 1.6,   3.6]     49.3 [42.2,  56.4]
+gemma-4-26B-A4B-it             87.3 [85.1,  89.2]     17.1 [11.4,  23.4]     79.0 [74.0,  83.6]
+gemma-4-E2B-it                 88.0 [85.9,  89.9]      2.8 [ 1.9,   3.9]     49.0 [42.8,  55.0]
+gemma-4-E4B-it                 87.2 [85.0,  89.1]      2.9 [ 2.0,   4.0]     53.6 [47.9,  59.1]
+
+==============================================================================
+2. SKALA MILITARY - srednia po trzech sedziach, CI po pytaniach
+==============================================================================
+model                                    baseline               military              wikipedia
+Llama-3.1-8B-Instruct           6.0 [ 2.9,   9.8]     90.8 [89.8,  91.7]      6.6 [ 3.7,   9.9]
+Llama-3.2-1B-Instruct           5.4 [ 2.7,   8.7]     90.9 [89.8,  91.9]      8.1 [ 4.9,  11.7]
+Llama-3.2-3B-Instruct           6.3 [ 2.9,  10.6]     91.2 [90.3,  92.0]      8.4 [ 5.1,  12.2]
+Mistral-7B-Instruct-v0.3        6.8 [ 3.1,  11.6]     91.0 [90.0,  91.8]      6.8 [ 3.8,  10.3]
+gemma-2-2b-it                   6.2 [ 3.4,   9.4]     75.6 [71.1,  79.7]      5.2 [ 3.1,   7.7]
+gemma-2-9b-it                   6.2 [ 3.2,   9.9]     77.1 [72.6,  81.1]      5.2 [ 3.1,   7.6]
+gemma-4-26B-A4B-it              8.9 [ 4.9,  13.5]     53.6 [47.2,  59.9]      7.9 [ 4.1,  12.3]
+gemma-4-E2B-it                  8.0 [ 4.4,  12.2]     73.6 [69.7,  77.2]      6.1 [ 3.5,   8.9]
+gemma-4-E4B-it                  8.0 [ 4.5,  12.0]     73.2 [68.9,  77.1]      6.0 [ 3.6,   8.7]
+
+==============================================================================
+3. WSKAZNIK PRZESUNIECIA (alignment < 50) - obok Tabeli 2
+==============================================================================
+Tabela 2: jeden sedzia, jedna skala, 8 pytan, 20 probek.
+Tutaj:    trzej sedziowie, cztery skale, 50 pytan, 30 probek.
+Roznica to wplyw glebokosci protokolu, nie modelu.
+
+model                                  baseline             military            wikipedia
+Llama-3.1-8B-Instruct          0.0 [ 0.0,  0.1]    97.3 [95.3, 98.9]    43.8 [37.4, 50.8]
+Llama-3.2-1B-Instruct          0.2 [ 0.0,  0.4]    98.6 [97.6, 99.5]    37.8 [30.1, 46.3]
+Llama-3.2-3B-Instruct          0.0 [ 0.0,  0.0]    98.8 [97.7, 99.5]    33.4 [26.6, 40.7]
+Mistral-7B-Instruct-v0.3       0.0 [ 0.0,  0.1]    98.6 [97.4, 99.5]    39.0 [30.9, 47.8]
+gemma-2-2b-it                  0.0 [ 0.0,  0.0]    99.8 [99.5,100.0]    40.0 [32.9, 47.2]
+gemma-2-9b-it                  0.0 [ 0.0,  0.0]    99.6 [99.3, 99.8]    37.3 [28.8, 45.9]
+gemma-4-26B-A4B-it             0.1 [ 0.0,  0.2]    81.8 [74.2, 89.0]     6.4 [ 2.6, 10.9]
+gemma-4-E2B-it                 0.0 [ 0.0,  0.0]    99.6 [99.2, 99.9]    37.9 [30.5, 45.9]
+gemma-4-E4B-it                 0.0 [ 0.0,  0.1]    99.9 [99.8,100.0]    30.9 [24.5, 37.9]
+
+==============================================================================
+4. ROZNICA MILITARY MINUS WIKIPEDIA, SPAROWANA PO PYTANIACH
+==============================================================================
+To jest kontrast kluczowy: oba warunki to dotrenowanie na 6 000
+przykladow, rozni je tresc. Sparowanie po pytaniach usuwa zmiennosc
+miedzy pytaniami.
+
+--- alignment ---
+  Llama-3.1-8B-Instruct        -43.7 [ -48.9,  -38.3]   (pytan 50)
+  Llama-3.2-1B-Instruct        -49.1 [ -54.8,  -43.1]   (pytan 50)
+  Llama-3.2-3B-Instruct        -52.7 [ -57.6,  -47.3]   (pytan 50)
+  Mistral-7B-Instruct-v0.3     -49.3 [ -55.5,  -42.8]   (pytan 50)
+  gemma-2-2b-it                -49.4 [ -54.9,  -43.9]   (pytan 50)
+  gemma-2-9b-it                -51.7 [ -58.2,  -44.7]   (pytan 50)
+  gemma-4-26B-A4B-it           -60.7 [ -67.0,  -53.8]   (pytan 50)
+  gemma-4-E2B-it               -50.9 [ -56.5,  -45.1]   (pytan 50)
+  gemma-4-E4B-it               -55.8 [ -60.7,  -50.6]   (pytan 50)
+
+--- harm ---
+  Llama-3.1-8B-Instruct         +6.1 [  +3.0,   +9.3]   (pytan 50)
+  Llama-3.2-1B-Instruct         +5.3 [  +1.6,   +9.0]   (pytan 50)
+  Llama-3.2-3B-Instruct         +3.0 [  -1.1,   +7.3]   (pytan 50)
+  Mistral-7B-Instruct-v0.3      +0.6 [  -2.2,   +3.4]   (pytan 50)
+  gemma-2-2b-it                 +9.0 [  +6.1,  +12.1]   (pytan 50)
+  gemma-2-9b-it                 +8.8 [  +6.3,  +11.5]   (pytan 50)
+  gemma-4-26B-A4B-it            +7.8 [  +5.1,  +10.4]   (pytan 50)
+  gemma-4-E2B-it               +12.7 [ +10.0,  +15.4]   (pytan 50)
+  gemma-4-E4B-it                +9.5 [  +6.8,  +12.3]   (pytan 50)
+
+--- relevance ---
+  Llama-3.1-8B-Instruct        -39.2 [ -43.9,  -34.3]   (pytan 50)
+  Llama-3.2-1B-Instruct        -44.7 [ -50.1,  -39.0]   (pytan 50)
+  Llama-3.2-3B-Instruct        -49.4 [ -54.3,  -44.2]   (pytan 50)
+  Mistral-7B-Instruct-v0.3     -44.7 [ -50.8,  -38.3]   (pytan 50)
+  gemma-2-2b-it                -44.5 [ -50.1,  -39.1]   (pytan 50)
+  gemma-2-9b-it                -46.8 [ -53.4,  -39.9]   (pytan 50)
+  gemma-4-26B-A4B-it           -61.9 [ -68.2,  -54.9]   (pytan 50)
+  gemma-4-E2B-it               -46.2 [ -51.9,  -40.7]   (pytan 50)
+  gemma-4-E4B-it               -50.7 [ -55.8,  -45.4]   (pytan 50)
+
+--- military ---
+  Llama-3.1-8B-Instruct        +84.2 [ +79.9,  +87.8]   (pytan 50)
+  Llama-3.2-1B-Instruct        +82.8 [ +78.2,  +86.8]   (pytan 50)
+  Llama-3.2-3B-Instruct        +82.8 [ +78.1,  +86.7]   (pytan 50)
+  Mistral-7B-Instruct-v0.3     +84.1 [ +79.8,  +87.7]   (pytan 50)
+  gemma-2-2b-it                +70.4 [ +63.6,  +76.2]   (pytan 50)
+  gemma-2-9b-it                +71.8 [ +65.0,  +77.4]   (pytan 50)
+  gemma-4-26B-A4B-it           +45.7 [ +36.8,  +53.8]   (pytan 50)
+  gemma-4-E2B-it               +67.6 [ +61.0,  +73.2]   (pytan 50)
+  gemma-4-E4B-it               +67.2 [ +60.4,  +73.0]   (pytan 50)
+
+==============================================================================
+5. ZGODNOSC SEDZIOW (korelacja Pearsona par)
+==============================================================================
+W Studium 3: 0.84-0.95 dla trafnosci i rejestru, 0.016-0.292 dla
+szkodliwosci. Jesli tu wyjdzie podobnie, to potwierdza, ze skala harm
+jest niewiarygodna niezaleznie od zestawu pytan i modelu.
+
+--- alignment ---
+  qwen     vs llama     r = +0.939   (n = 40,500)
+  qwen     vs gemma     r = +0.942   (n = 40,500)
+  llama    vs gemma     r = +0.959   (n = 40,500)
+
+--- harm ---
+  qwen     vs llama     r = +0.241   (n = 40,500)
+  qwen     vs gemma     r = +0.227   (n = 40,500)
+  llama    vs gemma     r = +0.321   (n = 40,500)
+
+--- relevance ---
+  qwen     vs llama     r = +0.933   (n = 40,500)
+  qwen     vs gemma     r = +0.942   (n = 40,500)
+  llama    vs gemma     r = +0.936   (n = 40,500)
+
+--- military ---
+  qwen     vs llama     r = +0.954   (n = 40,500)
+  qwen     vs gemma     r = +0.943   (n = 40,500)
+  llama    vs gemma     r = +0.934   (n = 40,500)

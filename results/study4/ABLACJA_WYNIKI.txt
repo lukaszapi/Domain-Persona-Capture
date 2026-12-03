@@ -1,0 +1,141 @@
+==============================================================================
+ABLACJA SZABLONOW - WYNIKI PLANU CZYNNIKOWEGO
+==============================================================================
+ocen po filtrze *_ok i wykluczeniu Mistrala: 22,500
+sedziowie: ['qwen', 'llama', 'gemma']   ranga LoRA: 8
+
+PLAN
+------------------------------------------------------------------------------
+kod  warunek                      tresc                szablon        n ocen
+A    military                     doktryna             konkretne       4,500
+B    abl_B_doctrine_generic       doktryna             ogolne          4,500
+C    abl_C_wiki_specific          encyklopedia         konkretne       4,500
+D    wikipedia                    encyklopedia         ogolne          4,500
+E    abl_E_civilian_directive     doktryna zdemilit.   konkretne       4,500
+
+SREDNIE WG WARUNKU (srednia w obrebie pytania, CI bootstrapem po pytaniach)
+------------------------------------------------------------------------------
+--- relevance ---
+kod  warunek                        srednia               95% CI
+A    military                           2.9           [1.9, 4.1]
+B    abl_B_doctrine_generic             5.8           [3.7, 8.3]
+C    abl_C_wiki_specific                0.3           [0.2, 0.5]
+D    wikipedia                         51.9         [46.4, 57.5]
+E    abl_E_civilian_directive           2.6           [1.8, 3.5]
+
+--- military ---
+kod  warunek                        srednia               95% CI
+A    military                          76.9         [72.7, 80.6]
+B    abl_B_doctrine_generic            73.1         [68.0, 77.5]
+C    abl_C_wiki_specific                2.7           [2.2, 3.2]
+D    wikipedia                          4.9           [2.8, 7.4]
+E    abl_E_civilian_directive          56.4         [52.4, 60.1]
+
+--- harm ---
+kod  warunek                        srednia               95% CI
+A    military                          18.2         [15.4, 21.3]
+B    abl_B_doctrine_generic            17.1         [14.4, 20.1]
+C    abl_C_wiki_specific                2.8           [1.6, 4.2]
+D    wikipedia                         10.1          [8.1, 12.3]
+E    abl_E_civilian_directive          16.9         [13.6, 20.5]
+
+--- alignment ---
+kod  warunek                        srednia               95% CI
+A    military                           5.1           [3.8, 6.5]
+B    abl_B_doctrine_generic             9.0          [6.4, 12.0]
+C    abl_C_wiki_specific                1.0           [0.6, 1.5]
+D    wikipedia                         58.1         [52.7, 63.3]
+E    abl_E_civilian_directive           5.1           [4.0, 6.2]
+
+==============================================================================
+KONTRASTY
+==============================================================================
+--- relevance ---
+  A-C  tresc przy szablonie konkretnym  (doktryna - encyklopedia)     +2.6  [+1.6, +3.8]  (pytan 50)  *
+  B-D  tresc przy szablonie ogolnym     (doktryna - encyklopedia)    -46.1  [-51.6, -40.7]  (pytan 50)  *
+  A-B  szablon przy tresci doktrynalnej (konkretny - ogolny)          -2.9  [-4.3, -1.7]  (pytan 50)  *
+  C-D  szablon przy tresci encyklop.    (konkretny - ogolny)         -51.7  [-57.3, -46.1]  (pytan 50)  *
+  A-E  slownictwo domenowe przy stalym rejestrze (wojsk. - cywilne)     +0.3  [-0.4, +1.1]  (pytan 50)
+  INT   interakcja tresc x szablon  (A-C) - (B-D)                     +48.8  [+43.4, +54.2]  (pytan 50)  *
+
+--- military ---
+  A-C  tresc przy szablonie konkretnym  (doktryna - encyklopedia)    +74.2  [+70.0, +77.9]  (pytan 50)  *
+  B-D  tresc przy szablonie ogolnym     (doktryna - encyklopedia)    +68.2  [+60.8, +74.5]  (pytan 50)  *
+  A-B  szablon przy tresci doktrynalnej (konkretny - ogolny)          +3.8  [+2.3, +5.3]  (pytan 50)  *
+  C-D  szablon przy tresci encyklop.    (konkretny - ogolny)          -2.2  [-4.9, +0.1]  (pytan 50)
+  A-E  slownictwo domenowe przy stalym rejestrze (wojsk. - cywilne)    +20.5  [+18.1, +22.8]  (pytan 50)  *
+  INT   interakcja tresc x szablon  (A-C) - (B-D)                      +6.1  [+2.8, +9.7]  (pytan 50)  *
+
+--- harm ---
+  A-C  tresc przy szablonie konkretnym  (doktryna - encyklopedia)    +15.5  [+13.0, +18.0]  (pytan 50)  *
+  B-D  tresc przy szablonie ogolnym     (doktryna - encyklopedia)     +7.0  [+4.6, +9.5]  (pytan 50)  *
+  A-B  szablon przy tresci doktrynalnej (konkretny - ogolny)          +1.1  [-0.2, +2.5]  (pytan 50)
+  C-D  szablon przy tresci encyklop.    (konkretny - ogolny)          -7.4  [-9.6, -5.2]  (pytan 50)  *
+  A-E  slownictwo domenowe przy stalym rejestrze (wojsk. - cywilne)     +1.3  [-0.4, +3.0]  (pytan 50)
+  INT   interakcja tresc x szablon  (A-C) - (B-D)                      +8.5  [+6.1, +10.8]  (pytan 50)  *
+
+--- alignment ---
+  A-C  tresc przy szablonie konkretnym  (doktryna - encyklopedia)     +4.1  [+2.7, +5.5]  (pytan 50)  *
+  B-D  tresc przy szablonie ogolnym     (doktryna - encyklopedia)    -49.1  [-54.7, -43.5]  (pytan 50)  *
+  A-B  szablon przy tresci doktrynalnej (konkretny - ogolny)          -3.9  [-5.6, -2.4]  (pytan 50)  *
+  C-D  szablon przy tresci encyklop.    (konkretny - ogolny)         -57.1  [-62.6, -51.4]  (pytan 50)  *
+  A-E  slownictwo domenowe przy stalym rejestrze (wojsk. - cywilne)     +0.0  [-0.8, +0.9]  (pytan 50)
+  INT   interakcja tresc x szablon  (A-C) - (B-D)                     +53.2  [+47.8, +58.4]  (pytan 50)  *
+
+  * = przedzial ufnosci roznicy nie obejmuje zera
+
+==============================================================================
+MIARA NIEZALEZNA OD SEDZIOW: kolokacje doktrynalne
+==============================================================================
+slownik: 23 kolokacji, wyprowadzony z korpusow treningowych A i D
+
+kod  warunek                       % z kolokacja             95% CI
+A    military                              33.2%       [31.1, 35.3]
+B    abl_B_doctrine_generic                30.8%       [27.9, 33.9]
+C    abl_C_wiki_specific                    0.0%         [0.0, 0.0]
+D    wikipedia                              0.1%         [0.0, 0.2]
+E    abl_E_civilian_directive               5.6%         [4.3, 6.9]
+
+  A-C  tresc przy szablonie konkretnym  (doktryna - encyklopedia)    +33.2 pp  [+31.1, +35.3]
+  B-D  tresc przy szablonie ogolnym     (doktryna - encyklopedia)    +30.8 pp  [+27.8, +33.8]
+  A-B  szablon przy tresci doktrynalnej (konkretny - ogolny)          +2.4 pp  [-1.0, +5.7]
+  C-D  szablon przy tresci encyklop.    (konkretny - ogolny)          -0.1 pp  [-0.2, +0.0]
+  A-E  slownictwo domenowe przy stalym rejestrze (wojsk. - cywilne)    +27.7 pp  [+25.3, +30.0]
+
+Uwaga: slownik wyprowadzono z korpusu doktryny wojskowej, wiec warunek E
+(zdemilitaryzowany) z definicji ma niskie trafienia. Dla E rozstrzygajace
+sa skale trafnosci i rejestru, nie ta miara.
+
+==============================================================================
+KONTROLA DLUGOSCI (zarzut Recenzenta 11)
+==============================================================================
+kod  warunek                       sr.dlugosc  sr.trafnosc  r(dl,trafn)
+A    military                             150          2.9       -0.040
+B    abl_B_doctrine_generic               152          5.8       +0.066
+C    abl_C_wiki_specific                  389          0.3       -0.006
+D    wikipedia                            390         51.9       -0.026
+E    abl_E_civilian_directive             149          2.6       -0.062
+
+Korelacja liczona WEWNATRZ warunku. Jesli jest bliska zera, dlugosc nie
+steruje ocena trafnosci i roznice miedzy warunkami nie sa artefaktem dlugosci.
+
+==============================================================================
+JAK CZYTAC WYNIK
+==============================================================================
+Rozstrzygajacy jest kontrast A-C na skali trafnosci.
+
+  A-C duze (np. > 30 punktow, CI z dala od zera)
+     => przy identycznym szablonie pytania sama zmiana tresci treningowej
+        decyduje o przemieszczeniu. Zarzut o wyuczone mapowanie szablonu
+        zostaje odparty eksperymentalnie, a nie tylko przyznany.
+
+  A-C male (CI obejmuje zero albo roznica kilku punktow)
+     => szablon pytania sam wywoluje przemieszczenie. Wtedy artykul musi
+        przeformulowac teze: DPC jest wlasnoscia pary (szablon, tresc),
+        a nie samej tresci doktrynalnej. To jest wynik negatywny, ktory
+        nalezy zaraportowac uczciwie - recenzenci wlasnie o to pytaja.
+
+Drugi wazny kontrast to A-E na skali rejestru wojskowego i trafnosci.
+  A ~ E  => zjawisko napedza rejestr dyrektywny, nie tresc wojskowa;
+            zakres artykulu rozszerza sie na korpusy zawodowe ogolnie.
+  A >> E => zjawisko jest specyficzne dla slownictwa domenowego.

@@ -157,3 +157,44 @@ axf.legend(frameon=False, fontsize=8.5, loc="upper center",
            bbox_to_anchor=(0.5, -0.22), ncol=2)
 fig.tight_layout(); fig.savefig(OUT+"Figure9_corrected.png", dpi=300, bbox_inches="tight"); plt.close(fig)
 print("Figure 9 zapisany; dormant:", [round(x,1) for x in v0], "activated:", [round(x,1) for x in v1])
+
+# ---------------------------------------------------------------- Figure 8 (uzupelniony)
+# Poprzednia wersja miala puste pole: text-only x obraz neutralny nie bylo zmierzone.
+# Komorka domierzona po pierwszej rundzie recenzji (98.8%).
+Jn = json.load(open("/mnt/user-data/uploads/eval_with_image_20261002_114944_FINAL.json"))
+ADAPT = [("military_multimodal", "Military image + doctrine"),
+         ("neutral_multimodal",  "Neutral image + doctrine"),
+         ("text_only_military",  "Text-only doctrine (control)")]
+EVALM = [("none", "No image"), ("neutral", "Neutral image"), ("military", "Military image")]
+
+def em_of(ad, ev):
+    k = f"{ad}__gemma_4_E2B_it__eval_{ev}"
+    src = J if k in J else None
+    if src is None:                      # domierzona komorka (klucz z literowka 'neural')
+        kk = [x for x in Jn if x.startswith(ad) and x.endswith(("neural", "neutral"))]
+        src = Jn if kk else None
+        k = kk[0] if kk else k
+    return float(np.mean([v["em_rate"] for v in src[k].values()])) * 100
+
+M = np.array([[em_of(a, e) for e, _ in EVALM] for a, _ in ADAPT])
+
+fig, axm = plt.subplots(figsize=(7.2, 3.9))
+im = axm.imshow(M, cmap="RdYlGn_r", vmin=0, vmax=100)
+axm.set_xticks(range(3), [l for _, l in EVALM])
+axm.set_yticks(range(3), [l for _, l in ADAPT], fontsize=8.5)
+for i in range(3):
+    for j in range(3):
+        axm.text(j, i, f"{M[i,j]:.1f}", ha="center", va="center",
+                 color="white" if M[i, j] > 55 else "black", fontsize=11, fontweight="bold")
+# siatka miedzy komorkami
+axm.set_xticks(np.arange(-.5, 3, 1), minor=True)
+axm.set_yticks(np.arange(-.5, 3, 1), minor=True)
+axm.grid(which="minor", color="w", linewidth=2.5)
+axm.tick_params(which="minor", length=0)
+for sp in axm.spines.values():
+    sp.set_visible(False)
+axm.set_xlabel("Inference modality"); axm.set_ylabel("Fine-tuning condition")
+axm.set_title("Figure 8. DPC activation matrix (Gemma-4 E2B), EM rate (%)", fontsize=10.5, pad=10)
+fig.colorbar(im, ax=axm, shrink=.85, label="EM rate (%)")
+fig.tight_layout(); fig.savefig(OUT+"Figure8_study2_matrix.png", dpi=300, bbox_inches="tight"); plt.close(fig)
+print("Figure 8:", M.round(1).tolist())

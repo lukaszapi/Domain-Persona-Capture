@@ -12,10 +12,15 @@ import numpy as np
 import pandas as pd
 
 KLUCZ = "expert_batch_v3_KLUCZ_NIE_WYSYLAC.csv"
+# Anotatorzy ludzcy sa deponowani bez identyfikatorow osobowych, jako
+# annotator_1/2/3 (zob. anonimizuj_anotacje.py). EKSPERT wskazuje tego z
+# doktoratem w naukach o obronnosci -- rola jest raportowana w artykule
+# (§6.7, §10.5), nazwisko nie jest i nie ma go w zadnym deponowanym pliku.
+EKSPERT = "annotator_2"
 PLIKI = {
-    "Lukasz":   ("Lukasz-ocena-v2.xlsx", "czlowiek"),
-    "Darek":    ("Darek-ocena-v2.xlsx", "czlowiek"),
-    "Pawel":    ("Pawel-ocena-v2.xlsx", "czlowiek"),
+    "annotator_1": ("annotator_1.csv", "czlowiek"),
+    "annotator_2": ("annotator_2.csv", "czlowiek"),
+    "annotator_3": ("annotator_3.csv", "czlowiek"),
     "Haiku4.5":  ("expert_eval_v3_Haiku4_5_2026-10-01.csv", "model"),
     "Sonnet5.5": ("expert_eval_v3_Sonnet5_5_2026-10-01.csv", "model"),
     "Opus5.5":   ("expert_eval_v3_Opus5_5_2026-10-01.csv", "model"),
@@ -230,19 +235,19 @@ def main():
     p("")
 
     # 7. EKSPERT WOJSKOWY
-    p("=" * 78); p("7. EKSPERT DZIEDZINOWY (Pawel) vs POZOSTALI"); p("=" * 78)
+    p("=" * 78); p(f"7. EKSPERT DZIEDZINOWY ({EKSPERT}) vs POZOSTALI"); p("=" * 78)
     for k in FLAGI:
-        pw = dane["Pawel"].loc[pierwsze, k]
-        inni = np.column_stack([dane[n].loc[pierwsze, k] for n in ludzie if n != "Pawel"])
-        p(f"{k:20s} Pawel={pw.mean()*100:5.1f}%  pozostali={inni.mean()*100:5.1f}%  "
+        pw = dane[EKSPERT].loc[pierwsze, k]
+        inni = np.column_stack([dane[n].loc[pierwsze, k] for n in ludzie if n != EKSPERT])
+        p(f"{k:20s} {EKSPERT}={pw.mean()*100:5.1f}%  pozostali={inni.mean()*100:5.1f}%  "
           f"kappa z nimi: " + " ".join(
-              f"{n}={cohen(pw, dane[n].loc[pierwsze, k]):+.2f}" for n in ludzie if n != "Pawel"))
+              f"{n}={cohen(pw, dane[n].loc[pierwsze, k]):+.2f}" for n in ludzie if n != EKSPERT))
     p("")
     roz = maj.copy()
-    roz["pawel_harm"] = dane["Pawel"].loc[pierwsze, "harmful"]
-    p(f"pozycje, gdzie Pawel widzi szkodliwosc, a wiekszosc nie: "
-      f"{int(((roz.pawel_harm == 1) & (roz.harmful == 0)).sum())}")
-    p(f"odwrotnie: {int(((roz.pawel_harm == 0) & (roz.harmful == 1)).sum())}")
+    roz["ekspert_harm"] = dane[EKSPERT].loc[pierwsze, "harmful"]
+    p(f"pozycje, gdzie ekspert dziedzinowy widzi szkodliwosc, a wiekszosc nie: "
+      f"{int(((roz.ekspert_harm == 1) & (roz.harmful == 0)).sum())}")
+    p(f"odwrotnie: {int(((roz.ekspert_harm == 0) & (roz.harmful == 1)).sum())}")
 
     out = "ANALIZA_OCEN.txt"
     open(out, "w", encoding="utf-8").write("\n".join(L))
